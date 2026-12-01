@@ -3,7 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](https://opensource.org/licenses/MIT)
 [![Go 1.22+](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
-[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20this%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/includecursor)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#)
+[![Support on Ko-fi](https://img.shields.io/badge/Support_me_on-Ko--fi-ff5f5f.svg?logo=ko-fi&logoColor=white)](https://ko-fi.com/includecursor)
 
 > **Single-binary, zero-dependency Go gateway: Noise-Free Tool Store, Agent Basket, Historical Chronicle & Backward-Compatibility Bridge for Model Context Protocol (MCP).**
 
@@ -77,6 +78,14 @@ curl "http://127.0.0.1:8765/chronicle"
 ```bash
 go test -v -race ./...
 ```
+
+---
+
+## 🤝 Acknowledgements & Ecosystem Friends
+
+Special thanks to my friend **[Eduards Čemis (@n1ghter)](https://github.com/n1ghter)** and his open-source **[Cognitive Memory MCP Server](https://github.com/n1ghter/cognitive-memory)** (`@cemised/cognitive-memory`) — a vendor-neutral, local-first MCP memory engine that inspired much of this work.
+
+**Smart MCP** pairs naturally with **Cognitive Memory**: while Cognitive Memory gives your agents a portable, Markdown-first long-term memory layer, Smart MCP keeps their active tool context clean and noise-free.
 
 ---
 
