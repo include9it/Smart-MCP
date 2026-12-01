@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-smart-controller"
-version = "0.1.0"
-description = "Universal Model Context Protocol Hub, Historical Chronicle & Backward-Compatibility Gateway"
+version = "0.2.0"
+description = "Smart MCP Controller — Noise-Free Tool Store, Agent Basket, Historical Chronicle & Legacy MCP Bridge"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -23,6 +23,10 @@ classifiers = [
 dependencies = [
     "anyio>=4.0.0",
 ]
+
+[project.scripts]
+smart-mcp = "mcp_smart_controller.cli:main"
+mcp-controller = "mcp_smart_controller.cli:main"
 
 [project.optional-dependencies]
 dev = [
