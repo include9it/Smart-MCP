@@ -10,9 +10,9 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-    {name = "Eduards Butorins & Master-Brain AI", email = "include9it@users.noreply.github.com"}
+    {name = "Eduards Butorins", email = "include9it@users.noreply.github.com"}
 ]
-keywords = ["mcp", "model-context-protocol", "ai", "llm", "tools", "gateway", "chronicle"]
+keywords = ["mcp", "model-context-protocol", "ai", "llm", "tools", "gateway", "chronicle", "smart-mcp"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -20,6 +20,12 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+
+[project.urls]
+Homepage = "https://github.com/include9it/Smart-MCP"
+Repository = "https://github.com/include9it/Smart-MCP"
+Issues = "https://github.com/include9it/Smart-MCP/issues"
+Funding = "https://ko-fi.com/includecursor"
 dependencies = [
     "anyio>=4.0.0",
 ]
