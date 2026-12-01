@@ -1,6 +1,6 @@
 /meta/
 /bin/
-smart-mcp
+/smart-mcp
 *.exe
 *.jsonl
 .env
