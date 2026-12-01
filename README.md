@@ -1,10 +1,11 @@
-# 🛒 Smart MCP Controller
+# 🛒 Smart MCP
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![Go 1.22+](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](#)
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20this%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/includecursor)
 
-> **Noise-Free Tool Store, Agent Basket, Historical Chronicle & Backward-Compatibility Bridge for Model Context Protocol (MCP).**
+> **Single-binary, zero-dependency Go gateway: Noise-Free Tool Store, Agent Basket, Historical Chronicle & Backward-Compatibility Bridge for Model Context Protocol (MCP).**
 
 ---
 
@@ -12,45 +13,45 @@
 
 Classic MCP setups often connect an AI agent to dozens of servers at once, dumping **100+ tool schemas** into every single prompt — burning tokens and degrading tool-calling accuracy.
 
-**Smart MCP** acts as an intelligent warehouse + personal tool basket on top of your existing MCP servers:
+**Smart MCP** works like a **smart warehouse + personal tool basket** on top of your existing MCP servers:
 
 ```mermaid
 flowchart LR
     Agent["AI Agent"] -->|"1. Browse by domain\n(e.g. programming)"| Store["Smart Tool Store\n(Zero-Noise Catalog)"]
     Store -->|"2. Pin needed tools"| Basket["Agent Tool Basket\n(Session Context)"]
-    Basket -->|"3. Call directly"| Bridge["Legacy MCP Bridge\n(stdio / HTTP)"]
-    Bridge --> Chronicle["Chronicle Ledger\n(JSONL Trace History)"]
+    Basket -->|"3. Call directly"| Bridge["Legacy MCP Bridge\n(stdio goroutine pool)"]
+    Bridge --> Chronicle["Chronicle Ledger\n(JSONL Flight Recorder)"]
 ```
 
-- **🛒 Smart Tool Store:** Ask for tools by domain or intent (`programming`, `testing`, `vcs`) and receive **only** relevant tools — zero noise from unrelated domains.
-- **🧺 Agent Tool Basket:** Pin the tools you need into your session basket and reuse them directly without re-scanning the warehouse.
-- **🔌 100% Backward Compatibility:** Wraps existing legacy `stdio` MCP servers (`StdioBridge`) without modifying a single line of their code.
-- **📜 Chronicle Ledger:** Lightweight flight recorder capturing call traces, parameters, and latency in JSONL.
-- **🪶 Zero Bloat:** Built on Python 3.10+ stdlib HTTP gateway & clean modular architecture.
+- **🛒 Smart Tool Store:** Ask for tools by domain or intent (`programming`, `testing`, `vcs`) and receive **only** relevant tools — zero noise from unrelated domains (like physics or finance).
+- **🧺 Agent Tool Basket:** Pin only the tools you need into your session basket and reuse them directly without re-scanning the warehouse.
+- **🔌 100% Backward Compatibility:** Wraps existing legacy `stdio` MCP servers without modifying a single line of their code.
+- **📜 Chronicle Ledger:** Thread-safe flight recorder capturing call traces, parameters, and latency in JSONL.
+- **⚡ Pure Go, Single Binary, Zero External Dependencies:** Compiles in seconds, uses ~10 MB RAM, no `venv` or runtime headaches.
 
 ---
 
 ## 🚀 Quickstart
 
-### 1. Install locally
+### 1. Build from source
 ```bash
 git clone git@github.com:include9it/Smart-MCP.git
 cd Smart-MCP
-pip install -e .
+go build -o smart-mcp ./cmd/smart-mcp
 ```
 
 ### 2. Browse tools without noise (CLI)
 ```bash
-smart-mcp browse --domain programming --query git
+./smart-mcp browse --domain programming --query git
 ```
 
 ### 3. Launch the Smart MCP HTTP Gateway
 ```bash
 # Demo mode (preloaded programming & physics tools)
-smart-mcp serve --demo --port 8765
+./smart-mcp serve --demo --addr 127.0.0.1:8765
 
-# Wrap your own legacy stdio MCP server
-smart-mcp serve --stdio "python3 -m my_legacy_mcp_server" --chronicle traces.jsonl --port 8765
+# Wrap your own legacy stdio MCP server + record Chronicle history
+./smart-mcp serve --stdio "python3 -m my_legacy_mcp_server" --chronicle traces.jsonl
 ```
 
 ### 4. Interact via HTTP API
@@ -74,7 +75,7 @@ curl "http://127.0.0.1:8765/chronicle"
 
 ## 🧪 Running Tests
 ```bash
-PYTHONPATH=src python3 tests/test_smart_basket.py
+go test -v -race ./...
 ```
 
 ---

@@ -1,6 +1,7 @@
 /meta/
-__pycache__/
-*.pyc
-.venv/
+/bin/
+smart-mcp
+*.exe
+*.jsonl
 .env
-.pytest_cache/
+.DS_Store
